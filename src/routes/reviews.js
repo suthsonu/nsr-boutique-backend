@@ -73,8 +73,8 @@ router.delete('/:id', auth, async (req, res) => {
 router.post('/admin/add', auth, async (req, res) => {
     const { name, rating, text, source, status } = req.body;
     try {
-        const [newReview] = await db('reviews').insert({ name, rating, text, source: source || 'manual', status: status || 'approved' }).returning('*');
-        res.json(newReview);
+        await db('reviews').insert({ name, rating, text, source: source || 'manual', status: status || 'approved' });
+        res.json({ success: true });
     } catch (err) {
         console.error(err);
         res.status(500).send('Server Error');
