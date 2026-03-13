@@ -73,8 +73,7 @@ router.delete('/:id', auth, async (req, res) => {
 router.post('/admin/add', auth, async (req, res) => {
     const { name, rating, text, source, status } = req.body;
     try {
-        const [id] = await db('reviews').insert({ name, rating, text, source: source || 'manual', status: status || 'approved' });
-        const newReview = await db('reviews').where({ id }).first();
+        const [newReview] = await db('reviews').insert({ name, rating, text, source: source || 'manual', status: status || 'approved' }).returning('*');
         res.json(newReview);
     } catch (err) {
         console.error(err);
