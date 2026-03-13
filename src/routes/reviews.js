@@ -68,4 +68,18 @@ router.delete('/:id', auth, async (req, res) => {
     }
 });
 
+
+// Admin route: Add a review directly (Google reviews etc)
+router.post('/admin/add', auth, async (req, res) => {
+    const { name, rating, text, source, status } = req.body;
+    try {
+        const [id] = await db('reviews').insert({ name, rating, text, source: source || 'manual', status: status || 'approved' });
+        const newReview = await db('reviews').where({ id }).first();
+        res.json(newReview);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Server Error');
+    }
+});
+
 module.exports = router;
